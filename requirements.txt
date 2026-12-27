@@ -1,0 +1,9 @@
+streamlit
+pypdf
+langchain
+langchain-community
+langchain-google-genai
+faiss-cpu
+python-dotenv
+
+pip install langchain-text-splitters
