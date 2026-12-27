@@ -61,7 +61,4 @@ streamlit run app.py
 
 Vaishnav Yewale
 
-Computer Engineering Student.
-Vaishnav Yewale
-
 Computer Engineering Student
