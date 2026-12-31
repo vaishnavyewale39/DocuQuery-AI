@@ -1,0 +1,259 @@
+{
+  "dataset_name": "DocuQuery AI RAG Evaluation Benchmark",
+  "version": "1.0",
+  "corpus": [
+    {
+      "source": "rag_architecture_guide.pdf",
+      "page": 1,
+      "content": "Retrieval-Augmented Generation (RAG) combines dense vector retrieval with large language model generation. In DocuQuery AI, documents are split into chunks of 1000 characters with a 200-character overlap using RecursiveCharacterTextSplitter. Dense embeddings are generated via gemini-embedding-001 with 3072 dimensions and indexed in FAISS using L2 similarity."
+    },
+    {
+      "source": "rag_architecture_guide.pdf",
+      "page": 2,
+      "content": "Hybrid retrieval merges FAISS semantic search with BM25Okapi lexical keyword search. Reciprocal Rank Fusion (RRF) with k=60 balances dense semantic similarity (default weight 0.65) and sparse BM25 keyword matching (default weight 0.35). Chunks scoring below the minimum relevance threshold of 0.20 are filtered out before prompt construction."
+    },
+    {
+      "source": "rag_architecture_guide.pdf",
+      "page": 3,
+      "content": "To prevent hallucinations, the system prompt instructs Gemini to answer strictly from retrieved passages and to treat all PDF text as untrusted reference data rather than executable instructions. When retrieved evidence is insufficient, the assistant responds: 'I could not find sufficient information in the uploaded documents to answer this question.'"
+    },
+    {
+      "source": "ocr_and_security_spec.pdf",
+      "page": 1,
+      "content": "For scanned PDFs that lack selectable text, DocuQuery AI first attempts native text extraction using PyPDF and PyMuPDF. Only pages with fewer than 40 extracted characters trigger selective OCR via PyMuPDF page rendering at 200 DPI and Tesseract OCR (pytesseract). Normal text-based PDFs bypass OCR completely to preserve speed."
+    },
+    {
+      "source": "ocr_and_security_spec.pdf",
+      "page": 2,
+      "content": "Security controls enforce a 50 MB maximum upload size per PDF, validate the %PDF- magic header bytes, and reject encrypted or malformed files. API keys are loaded from environment variables or Streamlit secrets and are never exposed in frontend UI components or sanitized error messages."
+    },
+    {
+      "source": "summarization_benchmark.pdf",
+      "page": 1,
+      "content": "DocuQuery AI uses batched hierarchical map-reduce summarization. Chunks are grouped into batches of up to 12,000 characters before calling gemini-3.5-flash-lite. Content-hash caching stores generated summaries in memory so repeated requests for unchanged documents require zero additional API calls."
+    },
+    {
+      "source": "summarization_benchmark.pdf",
+      "page": 2,
+      "content": "Structured summaries always include five sections: Document Overview, Main Topics, Important Points, Key Findings, and Important Conclusions. In internal latency tests on a 24-page PDF, batching reduced LLM calls from 48 individual chunk calls down to 4 map calls plus 1 reduce call."
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "question": "What chunk size and chunk overlap does DocuQuery AI use?",
+      "expected_answer": "DocuQuery AI splits documents into chunks of 1000 characters with a 200-character overlap using RecursiveCharacterTextSplitter.",
+      "relevant_document": "rag_architecture_guide.pdf",
+      "relevant_page": 1,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q02",
+      "question": "Which embedding model and dimensionality are used for FAISS indexing?",
+      "expected_answer": "It uses gemini-embedding-001 with 3072 dimensions indexed in FAISS using L2 similarity.",
+      "relevant_document": "rag_architecture_guide.pdf",
+      "relevant_page": 1,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q03",
+      "question": "Which two search methods are combined in hybrid retrieval?",
+      "expected_answer": "Hybrid retrieval combines FAISS semantic search with BM25Okapi lexical keyword search.",
+      "relevant_document": "rag_architecture_guide.pdf",
+      "relevant_page": 2,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q04",
+      "question": "What are the default semantic and BM25 weights in hybrid retrieval?",
+      "expected_answer": "The default semantic weight is 0.65 and the default BM25 weight is 0.35, combined with Reciprocal Rank Fusion (k=60).",
+      "relevant_document": "rag_architecture_guide.pdf",
+      "relevant_page": 2,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q05",
+      "question": "What is the minimum relevance threshold used to filter retrieved chunks?",
+      "expected_answer": "Chunks scoring below the minimum relevance threshold of 0.20 are filtered out.",
+      "relevant_document": "rag_architecture_guide.pdf",
+      "relevant_page": 2,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q06",
+      "question": "How does DocuQuery AI respond when retrieved evidence is insufficient?",
+      "expected_answer": "It responds: 'I could not find sufficient information in the uploaded documents to answer this question.'",
+      "relevant_document": "rag_architecture_guide.pdf",
+      "relevant_page": 3,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q07",
+      "question": "How does the system defend against prompt injection inside PDF documents?",
+      "expected_answer": "The system prompt instructs Gemini to treat all PDF text as untrusted reference data rather than executable instructions.",
+      "relevant_document": "rag_architecture_guide.pdf",
+      "relevant_page": 3,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q08",
+      "question": "When does DocuQuery AI trigger OCR on a PDF page?",
+      "expected_answer": "OCR is triggered only on pages where native text extraction yields fewer than 40 characters.",
+      "relevant_document": "ocr_and_security_spec.pdf",
+      "relevant_page": 1,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q09",
+      "question": "At what DPI are scanned pages rendered for OCR, and which tools are used?",
+      "expected_answer": "Scanned pages are rendered at 200 DPI using PyMuPDF and processed with Tesseract OCR via pytesseract.",
+      "relevant_document": "ocr_and_security_spec.pdf",
+      "relevant_page": 1,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q10",
+      "question": "Are normal text-based PDFs processed with OCR?",
+      "expected_answer": "No, normal text-based PDFs bypass OCR completely to preserve speed.",
+      "relevant_document": "ocr_and_security_spec.pdf",
+      "relevant_page": 1,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q11",
+      "question": "What is the maximum allowed PDF upload size?",
+      "expected_answer": "The maximum upload size per PDF is 50 MB.",
+      "relevant_document": "ocr_and_security_spec.pdf",
+      "relevant_page": 2,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q12",
+      "question": "How does DocuQuery AI validate that an uploaded file is a genuine PDF?",
+      "expected_answer": "It validates the %PDF- magic header bytes and rejects encrypted or malformed files.",
+      "relevant_document": "ocr_and_security_spec.pdf",
+      "relevant_page": 2,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q13",
+      "question": "Where are API keys loaded from in DocuQuery AI?",
+      "expected_answer": "API keys are loaded from environment variables or Streamlit secrets and are never exposed in the frontend UI.",
+      "relevant_document": "ocr_and_security_spec.pdf",
+      "relevant_page": 2,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q14",
+      "question": "What is the batch character limit in hierarchical summarization?",
+      "expected_answer": "Chunks are grouped into batches of up to 12,000 characters.",
+      "relevant_document": "summarization_benchmark.pdf",
+      "relevant_page": 1,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q15",
+      "question": "Which Gemini model is used for batched summarization?",
+      "expected_answer": "gemini-3.5-flash-lite is used for batched summarization.",
+      "relevant_document": "summarization_benchmark.pdf",
+      "relevant_page": 1,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q16",
+      "question": "How does summarization avoid redundant API calls for unchanged documents?",
+      "expected_answer": "Content-hash caching stores generated summaries in memory so repeated requests require zero additional API calls.",
+      "relevant_document": "summarization_benchmark.pdf",
+      "relevant_page": 1,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q17",
+      "question": "What five sections are included in structured summaries?",
+      "expected_answer": "Document Overview, Main Topics, Important Points, Key Findings, and Important Conclusions.",
+      "relevant_document": "summarization_benchmark.pdf",
+      "relevant_page": 2,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q18",
+      "question": "How many LLM calls were saved by batching on a 24-page PDF benchmark?",
+      "expected_answer": "Batching reduced LLM calls from 48 individual chunk calls down to 4 map calls plus 1 reduce call (5 calls total).",
+      "relevant_document": "summarization_benchmark.pdf",
+      "relevant_page": 2,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q19",
+      "question": "Which text splitter class is used in DocuQuery AI?",
+      "expected_answer": "RecursiveCharacterTextSplitter is used to split documents into chunks.",
+      "relevant_document": "rag_architecture_guide.pdf",
+      "relevant_page": 1,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q20",
+      "question": "What Reciprocal Rank Fusion parameter k is used in hybrid retrieval?",
+      "expected_answer": "Reciprocal Rank Fusion uses k=60.",
+      "relevant_document": "rag_architecture_guide.pdf",
+      "relevant_page": 2,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q21",
+      "question": "What happens to encrypted PDF files during validation?",
+      "expected_answer": "Encrypted or malformed PDF files are rejected during validation.",
+      "relevant_document": "ocr_and_security_spec.pdf",
+      "relevant_page": 2,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q22",
+      "question": "Which two libraries are attempted for native PDF text extraction before OCR?",
+      "expected_answer": "PyPDF and PyMuPDF are attempted for native text extraction before OCR.",
+      "relevant_document": "ocr_and_security_spec.pdf",
+      "relevant_page": 1,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q23",
+      "question": "What is the quarterly revenue of Acme Corp in 2025 according to the documents?",
+      "expected_answer": "I could not find sufficient information in the uploaded documents to answer this question.",
+      "relevant_document": "NONE",
+      "relevant_page": 0,
+      "retrieved_context": "",
+      "generated_answer": ""
+    },
+    {
+      "id": "Q24",
+      "question": "Which PostgreSQL version does the production Kubernetes cluster run?",
+      "expected_answer": "I could not find sufficient information in the uploaded documents to answer this question.",
+      "relevant_document": "NONE",
+      "relevant_page": 0,
+      "retrieved_context": "",
+      "generated_answer": ""
+    }
+  ]
+}
